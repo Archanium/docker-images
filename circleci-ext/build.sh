@@ -10,19 +10,6 @@ if [[ "${CIRCLE_BRANCH}" = "master" ]]; then
 fi
 docker buildx create --use
 docker buildx build \
-   --cache-from type=registry,ref=archanium/dreamshop-php:8.0-buildcache \
-   ${PUBLISH:+--cache-to type=registry,ref=archanium/dreamshop-php:8.0-buildcache,mode=max} \
-   --tag "archanium/dreamshop-php:8.0" "${PUBLISH[@]}" --file Dockerfile  .
-docker buildx build \
-   --cache-from type=registry,ref=archanium/dreamshop-php:8.0-browsers-buildcache \
-   ${PUBLISH:+--cache-to type=registry,ref=archanium/dreamshop-php:8.0-browsers-buildcache,mode=max} \
-   --tag "archanium/dreamshop-php:8.0-browsers" "${PUBLISH[@]}" --file browsers.Dockerfile  .
-docker buildx build \
-   --cache-from type=registry,ref=archanium/dreamshop-builder:8.0-buildcache \
-   ${PUBLISH:+--cache-to type=registry,ref=archanium/dreamshop-builder:8.0-buildcache,mode=max} \
-   --tag "archanium/dreamshop-builder:8.0" "${PUBLISH[@]}" --file builder.Dockerfile  .
-
-docker buildx build \
    --cache-from type=registry,ref=archanium/dreamshop-php:8.1-buildcache \
    ${PUBLISH:+--cache-to type=registry,ref=archanium/dreamshop-php:8.1-buildcache,mode=max} \
    --build-arg PHP_VERSION=8.1 \
