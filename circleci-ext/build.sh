@@ -10,27 +10,6 @@ if [[ "${CIRCLE_BRANCH}" = "master" ]]; then
 fi
 docker buildx create --use
 docker buildx build \
-   --cache-from type=registry,ref=archanium/dreamshop-php:8.1-buildcache \
-   ${PUBLISH:+--cache-to type=registry,ref=archanium/dreamshop-php:8.1-buildcache,mode=max} \
-   --build-arg PHP_VERSION=8.1 \
-   --tag "archanium/dreamshop-php:8.1" "${PUBLISH[@]}" --file Dockerfile  .
-docker buildx build \
-   --cache-from type=registry,ref=archanium/dreamshop-php:8.1-browsers-buildcache \
-   ${PUBLISH:+--cache-to type=registry,ref=archanium/dreamshop-php:8.1-browsers-buildcache,mode=max} \
-   --build-arg PHP_VERSION=8.1-browsers \
-   --tag "archanium/dreamshop-php:8.1-browsers" "${PUBLISH[@]}" --file browsers.Dockerfile  .
-docker buildx build \
-   --cache-from type=registry,ref=archanium/dreamshop-builder:8.1-buildcache \
-   ${PUBLISH:+--cache-to type=registry,ref=archanium/dreamshop-builder:8.1-buildcache,mode=max} \
-   --build-arg PHP_VERSION=8.1-browsers \
-   --tag "archanium/dreamshop-builder:8.1" "${PUBLISH[@]}" --file builder.Dockerfile  .
-
-# --- PHP 8.3 "next" CI executors ---------------------------------------------
-# The dreamshop suite still runs on :8.1 (see .circleci/continue_config.yml).
-# These :8.3 images exist so the opt-in "test-next-php" CI path can run the same
-# suite on PHP 8.3 without changing what the default pipeline uses. Mirror of the
-# 8.1 blocks above; upstream cimg/php:8.3 and cimg/php:8.3-browsers both exist.
-docker buildx build \
    --cache-from type=registry,ref=archanium/dreamshop-php:8.3-buildcache \
    ${PUBLISH:+--cache-to type=registry,ref=archanium/dreamshop-php:8.3-buildcache,mode=max} \
    --build-arg PHP_VERSION=8.3 \
